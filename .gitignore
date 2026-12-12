@@ -17,3 +17,6 @@ CLAUDE.local.md
 node_modules/
 dist/
 build/
+
+# 작업 보고서 (로컬 확인용)
+reports/
