@@ -29,7 +29,8 @@
 
 ## Git 규칙 (요약, 원문은 CTO 소유 [docs/conventions/branch-strategy.md](./docs/conventions/branch-strategy.md))
 - `main`에 직접 커밋/푸시 금지. 강제 푸시 금지. (`.claude/hooks/guard-git.sh`가 차단)
-- 브랜치: `<type>/issue-<번호>-<slug>` (예: `feature/issue-12-stt-recording`)
+- 브랜치: `<type>/issue-<번호>-<slug>` (예: `feature/issue-12-stt-recording`) — **예외 없음**, 훅이 이름까지 검사
+- 클라우드 세션이 `claude/*` 브랜치로 시작해도 거기서 작업·푸시하지 않는다. 이슈 번호로 규칙 브랜치를 새로 만든다.
 - 커밋: `[#이슈번호] type: 메시지` — type = feat / fix / refactor / docs / test / chore
 - PR: 본문에 `Closes #번호`, CTO 리뷰 통과 + CI 통과 후 **squash merge**. 머지는 사용자 승인 후.
 

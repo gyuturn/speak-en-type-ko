@@ -24,7 +24,7 @@
 | 서브에이전트는 다른 서브에이전트를 못 띄움 | `/feature`는 메인 대화가 오케스트레이션, 단계 간엔 이슈/PR 번호만 전달 |
 | 슬래시 명령은 skills 권장 | `.claude/skills/<name>/SKILL.md`, 부작용 있는 명령이라 `disable-model-invocation: true` |
 | CLAUDE.md는 짧게(200줄 이하), 레포에서 알 수 있는 건 빼기 | 원칙·명령·규칙 요약만. 상세는 링크 |
-| 예외 없는 규칙은 지시문이 아니라 훅/거부 규칙으로 | main 직접 커밋·푸시, 강제 푸시 → `PreToolUse` 훅이 exit 2로 차단 |
+| 예외 없는 규칙은 지시문이 아니라 훅/거부 규칙으로 | main 직접 커밋·푸시, 강제 푸시, 규칙 밖 브랜치 이름(`claude/*` 포함) → `PreToolUse` 훅이 exit 2로 차단 |
 | 비밀값 보호 | `permissions.deny`에 `.env` 읽기/쓰기 |
 | 팀 공유 vs 개인 설정 | `.claude/settings.json`은 커밋, `settings.local.json`·`CLAUDE.local.md`는 `.gitignore` |
 
@@ -33,7 +33,7 @@
 ```
 CLAUDE.md                         # 항상 로드: 원칙, 에이전트 표, git 규칙 요약
 .claude/settings.json             # 권한(allow/ask/deny) + 훅 등록
-.claude/hooks/guard-git.sh        # main 보호, 강제 push 차단
+.claude/hooks/guard-git.sh        # main 보호, 강제 push 차단, 브랜치 이름 규칙 강제
 .claude/agents/{pm,planner,cto,developer}.md   # 역할 정의 (단일 원본)
 .claude/skills/{pm,planner,cto,developer,feature}/SKILL.md  # /명령 → 에이전트 위임
 docs/conventions/branch-strategy.md  # 브랜치 규칙 (CTO 소유)
