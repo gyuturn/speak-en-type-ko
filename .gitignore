@@ -1,0 +1,19 @@
+# Claude 개인 설정 (공유 설정은 .claude/settings.json)
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/agent-memory-local/
+
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# OS / 에디터
+.DS_Store
+.idea/
+.vscode/
+
+# 빌드 산출물 (스택 결정 후 보강)
+node_modules/
+dist/
+build/
